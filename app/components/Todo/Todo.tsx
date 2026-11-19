@@ -15,6 +15,7 @@ import Task from '../Task/Task';
 export default function Todo() {
   const [todos, setTodos] = useState<TaskProps[]>(getTasks('tasks'));
   const [showModalAdd, setShowModalAdd] = useState(false);
+  const [taskValue, setTaskValue] = useState('');
 
   const handleAddTask = (description: string) => {
     const updated = addTask(description);
@@ -36,7 +37,7 @@ export default function Todo() {
   };
 
   return (
-    <div className="w-full h-full rounded-2xl flex flex-col justify-between todo">
+    <div className="w-full h-full rounded-2xl flex flex-col todo">
       <div className="header-todo">
         <p className="header-todo-title">To-do</p>
         <div className="flex">
@@ -48,7 +49,18 @@ export default function Todo() {
           </button>
         </div>
       </div>
-      <div className="p-4">
+      <div className="task-add">
+        <input
+          className="input-default w-full mr-4"
+          type="text"
+          placeholder={taskValue}
+          onChange={(e) => setTaskValue(e.target.value)}
+        />
+        <button className="button-default shadow" onClick={() => handleAddTask(taskValue)}>
+          add
+        </button>
+      </div>
+      <div className="p-4 overflow-scroll">
         {todos === undefined || todos.length == 0 ? (
           <div className="w-full flex flex-col items-center">
             <p className="font-(family-name:--brygada) text-(--blue)">
