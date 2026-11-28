@@ -2,19 +2,12 @@
 import { useState } from 'react';
 import Pomodoro from '../Pomodoro/Pomodoro';
 import Stopwatch from '../Stopwatch/Stopwatch';
-import { Maximize2 } from 'lucide-react';
 
 export default function Watch() {
   const [showTimer, setShowTimer] = useState(false);
 
   return (
     <div className="w-full h-full rounded-2xl flex flex-col justify-between bg-(--beige) watch">
-      <div className="header-watch">
-        <p className="header-watch-title">Watch</p>
-          <button className="header-watch-button">
-            <Maximize2 color="#3a4b6c" />
-          </button>
-      </div>
       {/* <div className="w-[559] h-[340]"> */}
       <div className="">
         <button
